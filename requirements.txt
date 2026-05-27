@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+google-cloud-aiplatform[agent_engines,adk]
+python-dotenv
+pydantic
+cloudpickle

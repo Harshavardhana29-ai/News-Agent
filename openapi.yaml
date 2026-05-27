@@ -1,0 +1,38 @@
+swagger: "2.0"
+info:
+  title: news-agent-api
+  version: "1.0"
+schemes:
+  - https
+paths:
+  /ask:
+    options:
+      operationId: askCORS
+      x-google-backend:
+        address: https://news-agent-api-914025621211.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://news-agent-api-914025621211.us-central1.run.app
+        deadline: 30.0
+      responses:
+        "200":
+          description: CORS
+    post:
+      operationId: askNews
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            type: object
+      x-google-backend:
+        address: https://news-agent-api-914025621211.us-central1.run.app
+        path_translation: APPEND_PATH_TO_ADDRESS
+        jwt_audience: https://news-agent-api-914025621211.us-central1.run.app
+        deadline: 600.0
+      responses:
+        "200":
+          description: Success
